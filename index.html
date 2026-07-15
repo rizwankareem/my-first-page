@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rizwan Kareem</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ── CSS variables drive every color ── */
+    :root {
+      --bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);
+      --subtitle-color: rgba(255, 255, 255, 0.5);
+      --bio-color: rgba(255, 255, 255, 0.65);
+      --bio-border: rgba(255, 255, 255, 0.1);
+      --bio-bg: rgba(255, 255, 255, 0.04);
+      --glow-color: rgba(114, 9, 183, 0.15);
+      --toggle-bg: rgba(255, 255, 255, 0.1);
+      --toggle-hover: rgba(255, 255, 255, 0.2);
+      --toggle-color: #fff;
+    }
+
+    body.light {
+      --bg: linear-gradient(135deg, #e0e7ff 0%, #f0f4ff 40%, #dbeafe 70%, #ede9fe 100%);
+      --subtitle-color: rgba(30, 30, 60, 0.55);
+      --bio-color: rgba(30, 30, 60, 0.7);
+      --bio-border: rgba(30, 30, 60, 0.15);
+      --bio-bg: rgba(255, 255, 255, 0.45);
+      --glow-color: rgba(114, 9, 183, 0.08);
+      --toggle-bg: rgba(30, 30, 60, 0.1);
+      --toggle-hover: rgba(30, 30, 60, 0.2);
+      --toggle-color: #1e1e3c;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    /* ── Toggle button ── */
+    #theme-toggle {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: var(--toggle-bg);
+      color: var(--toggle-color);
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background 0.25s ease, color 0.25s ease,
+                  transform 0.25s ease, box-shadow 0.25s ease;
+      z-index: 100;
+    }
+
+    #theme-toggle:hover {
+      background: var(--toggle-hover);
+      transform: scale(1.1) rotate(8deg);
+      box-shadow: 0 0 16px rgba(114, 9, 183, 0.5),
+                  0 0 32px rgba(247, 37, 133, 0.2);
+    }
+
+    /* ── Main layout ── */
+    .container {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    /* ── Avatar ── */
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f72585, #7209b7, #3a86ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.08), 0 0 40px rgba(114,9,183,0.5);
+      animation: fadeSlideDown 0.8s ease both;
+      transition: box-shadow 0.5s ease;
+    }
+
+    /* ── Name ── */
+    h1 {
+      font-size: clamp(3rem, 12vw, 9rem);
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(90deg, #f72585, #7209b7, #3a86ff, #06d6a0, #f72585);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shine 4s linear infinite, float 3s ease-in-out infinite, fadeSlideDown 1s ease 0.2s both;
+      line-height: 1.1;
+    }
+
+    /* ── Subtitle ── */
+    .subtitle {
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      animation: fadeSlideDown 1s ease 0.4s both;
+      transition: color 0.5s ease;
+    }
+
+    body.light .subtitle {
+      color: rgba(30, 30, 60, 0.55);
+    }
+
+    /* ── Bio ── */
+    .bio {
+      max-width: 480px;
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.8;
+      padding: 1rem 1.5rem;
+      border: 1px solid var(--bio-border);
+      border-radius: 16px;
+      background: var(--bio-bg);
+      backdrop-filter: blur(6px);
+      animation: fadeSlideDown 1s ease 0.6s both;
+      transition: color 0.5s ease, border-color 0.5s ease, background 0.5s ease;
+    }
+
+    body.light .bio {
+      color: rgba(30, 30, 60, 0.7);
+    }
+
+    /* ── Interests section ── */
+    .interests {
+      width: 100%;
+      max-width: 960px;
+      animation: fadeSlideDown 1s ease 0.8s both;
+    }
+
+    .interests-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 1rem;
+      transition: color 0.5s ease;
+    }
+
+    body.light .interests-title {
+      color: rgba(30, 30, 60, 0.4);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1.4rem 1rem;
+      border: 1px solid var(--bio-border);
+      border-radius: 16px;
+      background: var(--bio-bg);
+      backdrop-filter: blur(6px);
+      transition: border-color 0.5s ease, background 0.5s ease,
+                  transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 32px rgba(114, 9, 183, 0.35),
+                  0 0 0 1px rgba(247, 37, 133, 0.2);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: rotate(12deg) scale(1.15);
+    }
+
+    .card h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.3;
+      transition: color 0.5s ease;
+    }
+
+    body.light .card h3 {
+      color: rgba(30, 30, 60, 0.85);
+    }
+
+    .card p {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+      transition: color 0.5s ease;
+    }
+
+    body.light .card p {
+      color: rgba(30, 30, 60, 0.55);
+    }
+
+    @media (max-width: 700px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 400px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 0.5rem;
+      padding: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.25);
+      transition: color 0.5s ease;
+      animation: fadeSlideDown 1s ease 1s both;
+    }
+
+    body.light footer {
+      color: rgba(30, 30, 60, 0.3);
+    }
+
+    /* ── Glow ── */
+    .glow-ring {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: pulse 4s ease-in-out infinite;
+      transition: background 0.5s ease;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes shine {
+      0%   { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1);   opacity: 0.6; }
+      50%       { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" title="Toggle dark/light mode">🌙</button>
+  <div class="glow-ring"></div>
+  <div class="container">
+    <div class="avatar">RK</div>
+    <h1>Rizwan Kareem</h1>
+    <p class="subtitle">Welcome to my page</p>
+    <p class="bio">
+      Hi, I'm Rizwan — a curious mind passionate about building things on the web.
+      I love clean design, creative code, and turning ideas into reality one line at a time.
+    </p>
+
+    <div class="interests">
+      <p class="interests-title">Interests</p>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <h3>Gen AI &amp; Agentic AI</h3>
+          <p>Exploring generative and autonomous AI systems that reason, plan, and take action end-to-end.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🚀</span>
+          <h3>Delivery Leadership &amp; Program Management</h3>
+          <p>Driving complex programs at scale — aligning teams, timelines, and outcomes with clarity.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">💡</span>
+          <h3>Business Strategy &amp; Entrepreneurship</h3>
+          <p>Turning bold ideas into viable ventures through sharp thinking and disciplined execution.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎯</span>
+          <h3>Strategic Consulting for Businesses</h3>
+          <p>Helping organisations cut through complexity and make high-impact decisions with confidence.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer id="footer"></footer>
+  </div>
+
+  <script>
+    document.getElementById('footer').textContent =
+      `© ${new Date().getFullYear()} Rizwan Kareem · Built with AI`;
+
+    const btn = document.getElementById('theme-toggle');
+    btn.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light');
+      btn.textContent = isLight ? '🌙' : '☀️';
+    });
+  </script>
+</body>
+</html>
